@@ -1,0 +1,282 @@
+{
+  "base": 1,
+  "operation_id": "feed-incident",
+  "remove": [],
+  "upsert": [
+    {
+      "area": "interior",
+      "bend_grade_mpa": 24.0,
+      "certified": true,
+      "commitment_days": 60,
+      "default_walk_m": 145,
+      "fixed_fee": 6,
+      "grade_caption": "Birch Plywood · 室内 B 级桦木板",
+      "grade_status": "open",
+      "id": "birch-panel-b",
+      "location": [
+        125,
+        35
+      ],
+      "measurement_unit": "mpa",
+      "mill_lot": "field-log",
+      "moisture_pct": 9.0,
+      "plan_cut_batch": "readings-1",
+      "plan_cut_updated_at": 1796099930,
+      "ply_class": "timber_grades-office",
+      "plywood_grade_facets": [
+        "birch plywood",
+        "accessible",
+        "walk-up"
+      ],
+      "plywood_grade_group": "central-series",
+      "plywood_grade_live_from": 1796013600,
+      "plywood_grade_live_until": 1796121600,
+      "plywood_grade_publisher": "operations",
+      "plywood_grade_terms": [
+        "birch plywood",
+        "birhc plywood"
+      ],
+      "profiles": [
+        "interior-b"
+      ],
+      "rating": "17t?",
+      "samples": [
+        {
+          "at": 1796099760,
+          "received_at": 1796099768,
+          "schema": 1,
+          "value": 9
+        },
+        {
+          "at": 1796100070,
+          "received_at": 1796100072,
+          "schema": 2,
+          "value": 3
+        }
+      ],
+      "sheet_gauge_mm": 18.0,
+      "usage_fee": 0.36,
+      "yard_wait_minutes": 34.0
+    },
+    {
+      "area": "interior",
+      "bend_grade_mpa": 26.8,
+      "certified": true,
+      "commitment_days": 15,
+      "default_walk_m": 255,
+      "fixed_fee": 11,
+      "grade_caption": "Birch Plywood · 室内 BB 级板材",
+      "grade_status": "open",
+      "id": "birch-panel-bb",
+      "location": [
+        195,
+        65
+      ],
+      "measurement_unit": "mpa",
+      "mill_lot": "publisher-register",
+      "moisture_pct": 10.05,
+      "plan_cut_batch": "readings-1",
+      "plan_cut_updated_at": 1796099890,
+      "ply_class": "timber_grades-satellite",
+      "plywood_grade_facets": [
+        "birch plywood",
+        "accessible",
+        "walk-up"
+      ],
+      "plywood_grade_group": "central-series",
+      "plywood_grade_live_from": 1796013600,
+      "plywood_grade_live_until": 1796121600,
+      "plywood_grade_publisher": "operations",
+      "plywood_grade_terms": [
+        "birch plywood",
+        "birhc plywood"
+      ],
+      "profiles": [
+        "interior-b"
+      ],
+      "rating": "17t?",
+      "samples": [
+        {
+          "at": 1796099760,
+          "received_at": 1796099768,
+          "schema": 2,
+          "value": 10
+        },
+        {
+          "at": 1796100070,
+          "received_at": 1796100072,
+          "schema": 2,
+          "value": 3
+        }
+      ],
+      "sheet_gauge_mm": 19.85,
+      "usage_fee": 0.21,
+      "yard_wait_minutes": 50.3
+    },
+    {
+      "area": "interior",
+      "bend_grade_mpa": 29.6,
+      "certified": true,
+      "commitment_days": 0,
+      "default_walk_m": 365,
+      "fixed_fee": 8,
+      "grade_caption": "Birch Plywood · 双层桦木胶合板",
+      "grade_status": "open",
+      "id": "birch-laminate",
+      "location": [
+        265,
+        95
+      ],
+      "measurement_unit": "mpa",
+      "mill_lot": "field-log",
+      "moisture_pct": 11.1,
+      "plan_cut_batch": "readings-2",
+      "plan_cut_updated_at": 1796099850,
+      "ply_class": "timber_grades-office",
+      "plywood_grade_facets": [
+        "birch plywood",
+        "accessible",
+        "walk-up"
+      ],
+      "plywood_grade_group": "birch-laminate",
+      "plywood_grade_live_from": 1796013600,
+      "plywood_grade_live_until": 1796121600,
+      "plywood_grade_publisher": "operations",
+      "plywood_grade_terms": [
+        "birch plywood",
+        "birhc plywood"
+      ],
+      "profiles": [
+        "interior-b"
+      ],
+      "rating": "17t?",
+      "samples": [
+        {
+          "at": 1796099760,
+          "received_at": 1796099768,
+          "schema": 2,
+          "value": 11
+        },
+        {
+          "at": 1796100070,
+          "received_at": 1796100072,
+          "schema": 2,
+          "value": 3
+        }
+      ],
+      "sheet_gauge_mm": 21.7,
+      "usage_fee": 0.49,
+      "yard_wait_minutes": 66.6
+    },
+    {
+      "area": "exterior",
+      "bend_grade_mpa": 32.4,
+      "certified": true,
+      "commitment_days": 10,
+      "default_walk_m": 475,
+      "fixed_fee": 17,
+      "grade_caption": "Birch Plywood · 户外耐候板",
+      "grade_status": "open",
+      "id": "marine-panel",
+      "location": [
+        335,
+        125
+      ],
+      "measurement_unit": "mpa",
+      "mill_lot": "publisher-register",
+      "moisture_pct": 12.15,
+      "plan_cut_batch": "readings-2",
+      "plan_cut_updated_at": 1796099810,
+      "ply_class": "timber_grades-satellite",
+      "plywood_grade_facets": [
+        "birch plywood",
+        "accessible",
+        "walk-up"
+      ],
+      "plywood_grade_group": "marine-panel",
+      "plywood_grade_live_from": 1796013600,
+      "plywood_grade_live_until": 1796121600,
+      "plywood_grade_publisher": "operations",
+      "plywood_grade_terms": [
+        "birch plywood",
+        "birhc plywood"
+      ],
+      "profiles": [
+        "interior-b"
+      ],
+      "rating": "17t?",
+      "samples": [
+        {
+          "at": 1796099760,
+          "received_at": 1796099768,
+          "schema": 2,
+          "value": 12
+        },
+        {
+          "at": 1796100070,
+          "received_at": 1796100072,
+          "schema": 2,
+          "value": 3
+        }
+      ],
+      "sheet_gauge_mm": 23.55,
+      "usage_fee": 0.5,
+      "yard_wait_minutes": 82.9
+    },
+    {
+      "area": "interior",
+      "bend_grade_mpa": 35.2,
+      "certified": false,
+      "commitment_days": 30,
+      "default_walk_m": 585,
+      "fixed_fee": 14,
+      "grade_caption": "Birch Plywood · 批号待核板",
+      "grade_status": "open",
+      "id": "uncertified-wood",
+      "location": [
+        405,
+        155
+      ],
+      "measurement_unit": "mpa",
+      "mill_lot": "field-log",
+      "moisture_pct": 13.2,
+      "plan_cut_batch": "readings-3",
+      "plan_cut_updated_at": 1796099770,
+      "ply_class": "timber_grades-office",
+      "plywood_grade_facets": [
+        "birch plywood",
+        "accessible",
+        "walk-up"
+      ],
+      "plywood_grade_group": "uncertified-wood",
+      "plywood_grade_live_from": 1796013600,
+      "plywood_grade_live_until": 1796121600,
+      "plywood_grade_publisher": "operations",
+      "plywood_grade_terms": [
+        "birch plywood",
+        "birhc plywood"
+      ],
+      "profiles": [
+        "interior-b"
+      ],
+      "rating": "17t?",
+      "samples": [
+        {
+          "at": 1796099760,
+          "received_at": 1796099768,
+          "schema": 2,
+          "value": "unreadable"
+        },
+        {
+          "at": 1796100070,
+          "received_at": 1796100072,
+          "schema": 2,
+          "value": 3
+        }
+      ],
+      "sheet_gauge_mm": 25.4,
+      "usage_fee": 0.25,
+      "yard_wait_minutes": 99.2
+    }
+  ]
+}
