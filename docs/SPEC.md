@@ -10,6 +10,16 @@
 
 搜索尽量使用发布版与请求时刻确定的输入。相同请求标识携带不同内容或跨当前版本重放时返回 409。分页游标随目录版本失效。问答引用以 Unicode 字符位置切取原文。
 
+## 续查链（previous）
+
+质检员没查完的采购单通过请求里的 `previous` 接上一张已发回执续查，用于给出后续可订批次清单。续查不依赖目录里的排序位置：每张回执的 `continuation.seen_material_grades` 保存该链累计已发的批次键，续查在当前发布版的完整有序候选上剔除这些键，再按本次 `limit` 取窗口。因此目录补入同规格新货、旧货降价改变排序后，已发批次不会重复计入，刚入册的补货仍能在后续页到达。
+
+- 续查在请求时刻的最新发布版上重算。新版目录撤下（`remove`）或永久撤回（`ban`）的板材不在当前快照中，续页不会放行；即使回滚目录，`ban` 依然有效。
+- 续查回执不发放位置型 `next_page` 游标（固定为 `null`），统一用 `previous` + 新的 `request_id` 翻页；同一请求同时携带 `previous` 与 `options.page` 返回 422 `continuation-page-conflict`。
+- `continuation` 还回传 `previous_request`、`issued_this_receipt`、`remaining_ordered` 与 `exhausted`，`exhausted` 为真表示当前版本下没有更多可订批次。
+- 续查只能由原采购账号发起：服务端按回执的主体（subject 与角色）校验，找不到原单返回 404 `unknown-receipt`，换账号持原单号续查返回 403 `continuation-denied`。
+- 重试（同 `request_id`、同请求体、同发布头）返回首次持久化的同一张回执，不会重复计入采购单；复用 `request_id` 但偷换 `previous` 等输入按 409 `decision-id-in-use` 拒绝。
+
 ## 发布与查询状态
 
 持久化采用SQLite WAL 增量链和逐记录倒排变更。`base` 控制预期版本，`operation_id` 使写入可重试。`upsert` 写入完整行，`remove` 从目录中撤下，`ban` 是不可由回滚恢复的撤销。`settings` 是合并进版本配置的完整顶层字段集合。普通有效窗口统一使用左闭右开区间。`POST /api/rollbacks` 需要 `base`、`to` 与 `operation_id`，回滚生成新版本。

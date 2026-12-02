@@ -89,3 +89,46 @@ class TestLiveWorkflow(CatalogCase):
         self.assertFalse(after['items'])
         historical = self.perform(panel_edition_id=1)
         self.assertEqual([item['material_grade'] for item in legacy['items']], [item['material_grade'] for item in historical['items']])
+
+    def test_continuation_is_bound_to_the_reader_account_over_http(self):
+        from timber_grades.contracts import PlywoodGradeReader
+        from timber_grades.server import Credentials, make_server
+
+        accounts = {
+            'reader-one-token': {'subject': 'inspector-1', 'roles': ['public']},
+            'reader-two-token': {'subject': 'inspector-2', 'roles': ['public']},
+        }
+        guarded = make_server(self.portal, credentials=Credentials('runtime-proof-key', tuple(
+            (token, PlywoodGradeReader(entry['subject'], tuple(entry['roles']))) for token, entry in accounts.items())))
+        thread = Thread(target=guarded.serve_forever, kwargs={'poll_interval': .01}, daemon=True)
+        thread.start()
+        self.addCleanup(thread.join, 1)
+        self.addCleanup(guarded.server_close)
+        self.addCleanup(guarded.shutdown)
+        endpoint = f'http://127.0.0.1:{guarded.server_port}/api/grades/resolve'
+
+        def post(body, token):
+            request = Request(endpoint, data=json.dumps(body).encode(),
+                              headers={'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token})
+            try:
+                result = urlopen(request, timeout=3)
+            except HTTPError as error:
+                result = error
+            with result:
+                return result.status, json.load(result)
+
+        first_body = self.panel_request_body(request_id='http-po-1', limit=1)
+        status, first = post(first_body, 'reader-one-token')
+        self.assertEqual(status, 200)
+        self.assertEqual([item['material_grade'] for item in first['items']], ['birch-panel-b'])
+
+        next_body = self.panel_request_body(request_id='http-po-2', previous='http-po-1', limit=1)
+        status, denied = post(next_body, 'reader-two-token')
+        self.assertEqual((status, denied['error']), (403, 'continuation-denied'))
+
+        status, resumed = post(next_body, 'reader-one-token')
+        self.assertEqual(status, 200)
+        self.assertNotIn('birch-panel-b', [item['material_grade'] for item in resumed['items']])
+
+        status, missing = post(self.panel_request_body(request_id='http-po-3', previous='ghost'), 'reader-one-token')
+        self.assertEqual((status, missing['error']), (404, 'unknown-receipt'))

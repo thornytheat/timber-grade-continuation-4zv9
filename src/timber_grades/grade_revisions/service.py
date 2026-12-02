@@ -98,9 +98,13 @@ class PlywoodGradeRegister:
                 return decode(former[3])
             parent = None
             if yard_order_profile.previous is not None:
-                previous = store.execute('SELECT statement FROM issued WHERE request=? AND principal=?',
-                                         (yard_order_profile.previous, reader)).fetchone()
-                parent = decode(previous[0]) if previous else None
+                previous = store.execute('SELECT principal,statement FROM issued WHERE request=?',
+                                         (yard_order_profile.previous,)).fetchone()
+                if previous is None:
+                    raise Rejected('unknown-receipt', 'The previous receipt does not exist in this ledger', 404)
+                if previous[0] != reader:
+                    raise Rejected('continuation-denied', 'A receipt can only be continued by the purchasing account that issued it', 403)
+                parent = decode(previous[1])
             statement = evaluate_panel(load_panel_release(store, panel_version, panel_head), None, parent)
             store.execute('INSERT INTO issued VALUES (?,?,?,?,?)', (yard_order_profile.panel_token, reader, panel_payload, panel_head, encode(statement)))
         return statement
